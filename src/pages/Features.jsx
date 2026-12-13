@@ -7,6 +7,7 @@ import { PageHero } from "../components/PageHero";
 import { CtaBand } from "../components/CtaBand";
 import { DeviceFrame } from "../components/DeviceFrame";
 import { BoardScreen, ChatScreen, HomeScreen, TaskDetailScreen } from "../components/PhoneScreens";
+import { FRAME_IMAGES } from "../data/frames";
 import {
   NotificationPanel,
   ReportPanel,
@@ -26,7 +27,7 @@ export function Features() {
   const visuals = {
     struktur: (
       <PhoneVisual>
-        <DeviceFrame>
+        <DeviceFrame image={FRAME_IMAGES.features.board} imageAlt="TimKerja board screen">
           <BoardScreen />
         </DeviceFrame>
       </PhoneVisual>
@@ -34,14 +35,17 @@ export function Features() {
     kontrol: <ValidationPanel />,
     kolaborasi: (
       <PhoneVisual>
-        <DeviceFrame>
+        <DeviceFrame
+          image={FRAME_IMAGES.features.taskDetail}
+          imageAlt="TimKerja task detail screen"
+        >
           <TaskDetailScreen />
         </DeviceFrame>
       </PhoneVisual>
     ),
     chat: (
       <PhoneVisual>
-        <DeviceFrame>
+        <DeviceFrame image={FRAME_IMAGES.features.chat} imageAlt="TimKerja chat screen">
           <ChatScreen />
         </DeviceFrame>
       </PhoneVisual>
@@ -49,7 +53,7 @@ export function Features() {
     notifikasi: <NotificationPanel />,
     beranda: (
       <PhoneVisual>
-        <DeviceFrame>
+        <DeviceFrame image={FRAME_IMAGES.features.home} imageAlt="TimKerja home screen">
           <HomeScreen />
         </DeviceFrame>
       </PhoneVisual>

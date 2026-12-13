@@ -38,6 +38,7 @@ import {
 } from "../components/ui";
 import { DeviceFrame } from "../components/DeviceFrame";
 import { BoardScreen, HomeScreen } from "../components/PhoneScreens";
+import { FRAME_IMAGES } from "../data/frames";
 
 const trustIcons = [Rocket, Palette, LayoutGrid, Users, GraduationCap, Building2];
 const featureIcons = [LayoutGrid, ListChecks, ShieldCheck, MessagesSquare];
@@ -103,13 +104,19 @@ export function Home() {
                 <div className="absolute left-1/2 top-[12%] h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-brand-200/50 blur-3xl sm:h-[430px] sm:w-[430px]" />
 
                 <div className="absolute right-[1%] top-[1%] w-[56%] max-w-[232px] rotate-[7deg] sm:right-[4%] sm:w-[48%]">
-                  <DeviceFrame>
+                  <DeviceFrame
+                    image={FRAME_IMAGES.home.heroBoard}
+                    imageAlt="TimKerja board screen"
+                  >
                     <BoardScreen />
                   </DeviceFrame>
                 </div>
 
                 <div className="absolute left-[4%] top-[8%] w-[64%] max-w-[252px] -rotate-[6deg] sm:left-[7%] sm:w-[54%]">
-                  <DeviceFrame>
+                  <DeviceFrame
+                    image={FRAME_IMAGES.home.heroHome}
+                    imageAlt="TimKerja home screen"
+                  >
                     <HomeScreen />
                   </DeviceFrame>
                 </div>
@@ -240,7 +247,10 @@ export function Home() {
               <div className="blob absolute inset-x-2 inset-y-6 bg-gradient-to-br from-brand-100 via-brand-50 to-white" />
               <div className="absolute inset-16 rounded-full bg-brand-200/40 blur-3xl" />
               <div className="relative mx-auto w-[68%] max-w-[280px] py-9">
-                <DeviceFrame>
+                <DeviceFrame
+                  image={FRAME_IMAGES.home.aboutBoard}
+                  imageAlt="TimKerja board on a phone"
+                >
                   <BoardScreen />
                 </DeviceFrame>
               </div>
@@ -616,7 +626,10 @@ function CtaSection() {
             </div>
 
             <div className="relative mx-auto hidden w-[190px] rotate-[6deg] lg:block">
-              <DeviceFrame>
+              <DeviceFrame
+                image={FRAME_IMAGES.home.cta}
+                imageAlt="TimKerja home screen"
+              >
                 <HomeScreen />
               </DeviceFrame>
             </div>

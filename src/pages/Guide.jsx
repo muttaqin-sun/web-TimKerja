@@ -6,6 +6,7 @@ import { DOWNLOAD_URL } from "../config";
 import { Accordion, Button, cn, Reveal, SectionHeading } from "../components/ui";
 import { PageHero } from "../components/PageHero";
 import { CtaBand } from "../components/CtaBand";
+import { FRAME_IMAGES } from "../data/frames";
 
 const privacyTone = [
   {
@@ -223,7 +224,14 @@ export function Guide() {
         </div>
       </section>
 
-      <CtaBand title={t.cta.title} desc={t.cta.desc} note={t.cta.note} showPhone />
+      <CtaBand
+        title={t.cta.title}
+        desc={t.cta.desc}
+        note={t.cta.note}
+        showPhone
+        image={FRAME_IMAGES.guide.cta}
+        imageAlt="TimKerja home screen"
+      />
     </>
   );
 }

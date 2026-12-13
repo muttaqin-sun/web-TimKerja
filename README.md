@@ -37,30 +37,37 @@ file is shared with **Anyone with the link**. For a direct download, you can use
 
 Also update `CONTACT_EMAIL` there if the support address changes.
 
-### 2. Replace the mock app screens with real screenshots
+### 2. Add real app screenshots
 
-The phone mockups are currently built in HTML/CSS so they stay sharp at any
-size and follow the language toggle:
+Upload the real screenshots into `src/assets/frames/`. Files are detected
+automatically by `src/data/frames.js`, so you do **not** need to edit any code.
+Until an image exists, the site keeps showing the built-in HTML mock as a
+fallback.
 
-- `src/components/PhoneScreens.jsx` — Home, Board, Task Detail, Chat
-- `src/components/MockPanels.jsx` — validation, notification, report, settings panels
+| File                  | Where it appears                                                     |
+| --------------------- | -------------------------------------------------------------------- |
+| `beranda/frame-1.png` | Beranda hero — right phone (board)                                   |
+| `beranda/frame-2.png` | Beranda hero — left phone (app home)                                 |
+| `beranda/frame-3.png` | Beranda “Berawal dari satu masalah sederhana” — phone in the blob    |
+| `beranda/frame-4.png` | Beranda bottom CTA — phone in “Siap membuat kerja tim lebih rapi?”   |
+| `fitur/frame-1.png`   | Fitur — board section                                                |
+| `fitur/frame-2.png`   | Fitur — task detail / collaboration section                          |
+| `fitur/frame-3.png`   | Fitur — chat & polling section                                       |
+| `fitur/frame-4.png`   | Fitur — app home section                                             |
 
-To use real screenshots, put the images in `public/screens/` and swap the screen
-content inside a `DeviceFrame`. For example:
+`beranda/frame-4.png` is also used automatically for the CTA phone on
+**Panduan**, so both pages always show the same image.
 
-```jsx
-<DeviceFrame>
-  <img
-    src="/screens/task-detail.png"
-    alt="Task detail screen"
-    className="h-full w-full object-cover"
-  />
-</DeviceFrame>
-```
+Rules:
 
-Recommended image ratio is **9:19.3** (e.g. 1080 × 2316). Use a light
-screenshot without its own status bar if possible, because the device frame
-draws its own status bar only for the HTML mockups.
+- Use lowercase names exactly as above: `frame-1.png`, `frame-2.png`, etc.
+- Supported extensions: **PNG, JPG/JPEG, WebP, AVIF**.
+- Recommended ratio: **9 : 19.3** (for example 1080 × 2316 px).
+- Upload only the screen content, without a phone frame/background.
+- The 4 non-phone feature panels (validation, notification, report, settings)
+  still use HTML mocks and do not need screenshots.
+
+Details and tips are also in `src/assets/frames/README.md`.
 
 ### 3. Replace the logo (optional)
 

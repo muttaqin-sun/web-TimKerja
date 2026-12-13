@@ -5,7 +5,7 @@ import { Button, Reveal } from "./ui";
 import { DeviceFrame } from "./DeviceFrame";
 import { HomeScreen } from "./PhoneScreens";
 
-export function CtaBand({ title, desc, note, showPhone = false }) {
+export function CtaBand({ title, desc, note, showPhone = false, image, imageAlt }) {
   const { c } = useLang();
 
   return (
@@ -36,7 +36,7 @@ export function CtaBand({ title, desc, note, showPhone = false }) {
 
             {showPhone && (
               <div className="relative mx-auto hidden w-[190px] rotate-[6deg] lg:block">
-                <DeviceFrame>
+                <DeviceFrame image={image} imageAlt={imageAlt}>
                   <HomeScreen />
                 </DeviceFrame>
               </div>
